@@ -1,12 +1,16 @@
-"""Write the smoke detector's one-star review to the entry file."""
+"""Save the smoke detector's restaurant review as the entry output."""
+
 from pathlib import Path
 
-REVIEW = (
-    "★☆☆☆☆ Garlic bread arrived as charcoal, the chicken as evidence; "
-    "I screamed until the windows opened themselves."
-)
+
+def main() -> None:
+    entry_path = Path("/output/entry.txt")
+    entry_path.parent.mkdir(parents=True, exist_ok=True)
+    entry_path.write_text(
+        "★☆☆☆☆ Garlic bread arrived as charcoal, the chicken as evidence; I screamed until the windows opened themselves.",
+        encoding="utf-8",
+    )
+
 
 if __name__ == "__main__":
-    destination = Path("/output/entry.txt")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(REVIEW, encoding="utf-8")
+    main()
