@@ -1,11 +1,12 @@
-import os
+"""Write the smoke detector's one-star review to the entry file."""
+from pathlib import Path
 
-LINE = "★☆☆☆☆ Garlic bread arrived as charcoal, the chicken as evidence; I screamed until the windows opened themselves."
-
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+REVIEW = (
+    "★☆☆☆☆ Garlic bread arrived as charcoal, the chicken as evidence; "
+    "I screamed until the windows opened themselves."
+)
 
 if __name__ == "__main__":
-    main()
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(REVIEW, encoding="utf-8")
